@@ -1,0 +1,12 @@
+# arte antiga da "Ofertas da Gota" (nao usada pelo site atual)
+assets/*_transparente.png
+assets/preview_transparencia.png
+
+# assets antigos, substituidos pelas artes "Aqui Tem Ofertas"
+assets/logo.png
+assets/logo.webp
+assets/avatar.png
+assets/avatar.webp
+
+__pycache__/
+*.pyc

@@ -1,0 +1,28 @@
+{
+  "_comment": "Grupos do WhatsApp em rodizio. O site sempre usa o primeiro item com status=ativo. Para trocar de grupo: mova o grupo lotado para o fim da lista e faca commit. O workflow em .github/workflows/maintenance.yml checa se o invite ainda responde e reordena sozinho.",
+  "grupos": [
+    {
+      "id": "g1",
+      "nome": "Aqui Tem Ofertas - Principal",
+      "link": "https://chat.whatsapp.com/FaZ2hr4vI5DFSXtM0b8CR1",
+      "status": "ativo",
+      "prioridade": 1
+    },
+    {
+      "id": "g2",
+      "nome": "Reserva 1",
+      "link": "",
+      "status": "vazio",
+      "prioridade": 2
+    },
+    {
+      "id": "g3",
+      "nome": "Reserva 2",
+      "link": "",
+      "status": "vazio",
+      "prioridade": 3
+    }
+  ],
+  "pixel_id": "1806305290725453",
+  "grupo_origem": "grupo_aqui_tem_ofertas"
+}

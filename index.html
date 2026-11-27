@@ -1,0 +1,1216 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#F5A000" />
+  <title>Aqui Tem Ofertas | Achadinhos do Mercado Livre, Shopee e Amazon</title>
+  <meta name="description" content="Achadinhos, cupons e promocoes do Mercado Livre, Shopee e Amazon direto no WhatsApp." />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Aqui Tem Ofertas" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Aqui Tem Ofertas | Achadinhos do Mercado Livre, Shopee e Amazon" />
+  <meta property="og:description" content="Achadinhos, cupons e promocoes do Mercado Livre, Shopee e Amazon direto no WhatsApp." />
+  <meta property="og:image" content="assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Aqui Tem Ofertas | Achadinhos do Mercado Livre, Shopee e Amazon" />
+  <meta name="twitter:description" content="Achadinhos, cupons e promocoes do Mercado Livre, Shopee e Amazon direto no WhatsApp." />
+  <meta name="twitter:image" content="assets/og.png" />
+
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(f,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push(n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    n.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1806305290725453');
+    fbq('track', 'PageView');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=1806305290725453&ev=PageView&noscript=1"
+      alt="" />
+  </noscript>
+  <!-- End Meta Pixel Code -->
+
+
+  <style>
+    :root {
+      --amarelo: #ffba00;
+      --amarelo2: #ffd33d;
+      --laranja: #f08b00;
+      --terracota: #b93f17;
+      --marrom: #2b1409;
+      --verde: #168f4b;
+      --verde2: #24c86d;
+      --creme: #fff8e9;
+      --creme2: #fff1c8;
+      --texto: #2c211b;
+      --muted: #6f6258;
+      --white: #ffffff;
+      --shadow: 0 18px 60px rgba(75, 43, 12, .14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+                   "Segoe UI", Arial, sans-serif;
+      color: var(--texto);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255, 211, 61, .42), transparent 28%),
+        radial-gradient(circle at 88% 12%, rgba(240, 139, 0, .20), transparent 24%),
+        linear-gradient(180deg, #fffdf7 0%, var(--creme) 55%, #fffdf7 100%);
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .page {
+      overflow: hidden;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      position: relative;
+      padding: 30px 0 54px;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      opacity: .35;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 320px;
+      height: 320px;
+      background: var(--amarelo2);
+      top: -120px;
+      left: -180px;
+    }
+
+    .hero::after {
+      width: 260px;
+      height: 260px;
+      background: #70bd52;
+      right: -170px;
+      bottom: -70px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    .brand-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px 8px 9px;
+      background: rgba(255,255,255,.82);
+      border: 1px solid rgba(185,63,23,.12);
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(68,40,11,.07);
+      backdrop-filter: blur(10px);
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .brand-mini img {
+      width: auto;
+      height: 40px;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .brand-mini picture {
+      display: block;
+      width: auto;
+      height: 40px;
+    }
+
+    .hero-card {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 26px;
+      align-items: center;
+      background: rgba(255,255,255,.92);
+      border: 1px solid rgba(148, 88, 19, .12);
+      border-radius: 34px;
+      padding: 34px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .logo-main {
+      width: min(360px, 80vw);
+      height: auto;
+      display: block;
+      margin: 0 auto 8px;
+      filter: drop-shadow(0 14px 20px rgba(68,37,6,.14));
+      background: transparent;
+    }
+
+    .hero-copy picture {
+      display: block;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      padding: 9px 13px;
+      background: #fff4cb;
+      border: 1px solid #f4cf58;
+      color: #765000;
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(32px, 5.2vw, 54px);
+      line-height: 1.04;
+      letter-spacing: -.02em;
+      font-weight: 950;
+      color: var(--marrom);
+    }
+
+    h1 .accent {
+      color: var(--terracota);
+      text-decoration: underline;
+      text-decoration-color: var(--amarelo);
+      text-decoration-thickness: .14em;
+      text-underline-offset: .08em;
+    }
+
+    .lead {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.55;
+      max-width: 56ch;
+    }
+
+    .quick-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 0 0 23px;
+    }
+
+    .quick-points span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #fffaf0;
+      border: 1px solid #f0dfbf;
+      border-radius: 999px;
+      padding: 9px 12px;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .cta {
+      display: inline-flex;
+      width: 100%;
+      min-height: 60px;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      border-radius: 17px;
+      padding: 16px 20px;
+      background: linear-gradient(180deg, var(--verde2), var(--verde));
+      color: white;
+      text-decoration: none;
+      font-weight: 950;
+      font-size: clamp(17px, 2vw, 20px);
+      letter-spacing: -.01em;
+      box-shadow: 0 12px 24px rgba(22,143,75,.24), inset 0 1px 0 rgba(255,255,255,.26);
+      transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+    }
+
+    .cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 30px rgba(22,143,75,.28), inset 0 1px 0 rgba(255,255,255,.28);
+      filter: saturate(1.08);
+    }
+
+    .cta:active {
+      transform: translateY(0);
+    }
+
+    .cta .wa {
+      width: 26px;
+      height: 26px;
+      border: 2px solid white;
+      border-radius: 50%;
+      display: inline-grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 950;
+    }
+
+    .micro {
+      margin: 11px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .visual {
+      position: relative;
+      min-height: 500px;
+      display: grid;
+      align-items: end;
+      justify-items: center;
+    }
+
+    .sun {
+      position: absolute;
+      width: 470px;
+      height: 470px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 42% 38%, rgba(255,231,131,.85) 0 22%, rgba(255,196,0,.35) 42%, rgba(255,196,0,0) 72%);
+      top: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      filter: blur(6px);
+    }
+
+    .sun::after {
+      content: "";
+      position: absolute;
+      inset: 30px;
+      border: 3px dashed rgba(120,55,0,.10);
+      border-radius: 50%;
+    }
+
+    .visual img.avatar {
+      position: relative;
+      z-index: 2;
+      width: min(387px, 100%);
+      height: auto;
+      object-fit: contain;
+      border-radius: 26px;
+      filter: drop-shadow(0 24px 22px rgba(59,29,7,.22));
+      background: transparent;
+    }
+
+    .visual picture {
+      position: relative;
+      z-index: 2;
+      display: block;
+      width: min(387px, 100%);
+    }
+
+    .strip {
+      margin: -2px 0 0;
+      background: var(--marrom);
+      color: white;
+      padding: 16px 0;
+      border-top: 4px solid var(--amarelo);
+      border-bottom: 4px solid var(--amarelo);
+    }
+
+    .strip-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .strip b {
+      color: var(--amarelo2);
+    }
+
+    section {
+      padding: 62px 0;
+    }
+
+    .section-head {
+      max-width: 760px;
+      margin: 0 auto 32px;
+      text-align: center;
+    }
+
+    .section-head .kicker {
+      color: var(--terracota);
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: clamp(26px, 3.6vw, 38px);
+      line-height: 1.12;
+      letter-spacing: -.02em;
+      font-weight: 950;
+      color: var(--marrom);
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.55;
+    }
+
+    .benefits {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .benefit {
+      background: white;
+      border: 1px solid rgba(147,88,18,.12);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 12px 34px rgba(74,40,8,.07);
+    }
+
+    .benefit .icon {
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #fff0b3, #ffd249);
+      font-size: 27px;
+      margin-bottom: 16px;
+      box-shadow: inset 0 0 0 1px rgba(167,90,0,.08);
+    }
+
+    .benefit h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      color: var(--marrom);
+    }
+
+    .benefit p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .banner {
+      background: linear-gradient(120deg, rgba(255,186,0,.98), rgba(240,139,0,.98));
+      border-radius: 28px;
+      padding: 34px;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: center;
+      gap: 24px;
+      color: var(--marrom);
+      box-shadow: 0 18px 45px rgba(134,75,3,.14);
+      border: 1px solid rgba(116,61,0,.12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .banner::after {
+      content: "\1F335";
+      font-size: 150px;
+      position: absolute;
+      right: -10px;
+      bottom: -40px;
+      opacity: .14;
+      transform: rotate(-8deg);
+    }
+
+    .banner h2 {
+      color: var(--marrom);
+      max-width: 620px;
+    }
+
+    .banner p {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.55;
+      max-width: 620px;
+    }
+
+    .banner .mini-cta {
+      position: relative;
+      z-index: 2;
+      background: rgba(255,255,255,.92);
+      border: 1px solid rgba(87,43,0,.10);
+      border-radius: 22px;
+      padding: 22px;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(102,51,0,.09);
+    }
+
+    .mini-cta strong {
+      display: block;
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .how {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      counter-reset: steps;
+    }
+
+    .step {
+      position: relative;
+      background: white;
+      border-radius: 24px;
+      padding: 26px 24px 24px;
+      border: 1px solid rgba(147,88,18,.12);
+      box-shadow: 0 12px 34px rgba(74,40,8,.06);
+      counter-increment: steps;
+    }
+
+    .step::before {
+      content: counter(steps);
+      position: absolute;
+      top: -16px;
+      left: 22px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--terracota);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-weight: 950;
+      border: 4px solid var(--creme);
+    }
+
+    .step h3 {
+      margin: 10px 0 8px;
+      font-size: 19px;
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .trust {
+      position: relative;
+      display: grid;
+      grid-template-columns: .82fr 1.18fr;
+      gap: 34px;
+      align-items: stretch;
+      background:
+        radial-gradient(circle at 9% 18%, rgba(255,211,61,.35), transparent 23%),
+        linear-gradient(135deg, #fffdf8 0%, #fff7de 100%);
+      border: 1px solid rgba(181,112,20,.16);
+      border-radius: 32px;
+      padding: 28px;
+      box-shadow: 0 18px 50px rgba(75,43,12,.11);
+      overflow: hidden;
+    }
+
+    .trust::after {
+      content: "\1F335";
+      position: absolute;
+      right: -20px;
+      bottom: -48px;
+      font-size: 150px;
+      opacity: .07;
+      transform: rotate(-7deg);
+      pointer-events: none;
+    }
+
+    .trust-visual {
+      position: relative;
+      min-height: 340px;
+      border-radius: 26px;
+      background: radial-gradient(circle at 50% 42%, #ffe985 0%, #ffd342 45%, #f4a000 100%);
+      border: 1px solid rgba(125,64,0,.12);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.35);
+      padding: 26px;
+    }
+
+    .trust-avatar {
+      position: relative;
+      z-index: 2;
+      width: min(355px, 94%);
+      height: auto;
+      max-height: 310px;
+      object-fit: contain;
+      margin: 0;
+      display: block;
+      filter: drop-shadow(0 18px 22px rgba(75,35,5,.20));
+    }
+
+    .trust-visual picture {
+      position: relative;
+      z-index: 2;
+      display: block;
+      width: min(355px, 94%);
+    }
+
+    .trust-stamp {
+      position: absolute;
+      z-index: 4;
+      left: 16px;
+      top: 16px;
+      padding: 9px 13px;
+      border-radius: 999px;
+      background: var(--marrom);
+      color: #fff;
+      font-weight: 950;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      box-shadow: 0 8px 18px rgba(48,21,5,.18);
+    }
+
+    .trust-stamp b {
+      color: var(--amarelo2);
+    }
+
+    .trust-copy {
+      position: relative;
+      z-index: 2;
+      padding: 12px 6px 8px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .trust-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      width: fit-content;
+      color: var(--terracota);
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-size: 13px;
+      margin-bottom: 9px;
+    }
+
+    .trust-kicker::before {
+      content: "\2713";
+      display: grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--verde);
+      color: white;
+      font-size: 14px;
+      letter-spacing: 0;
+    }
+
+    .trust-copy h2 {
+      max-width: 680px;
+      margin-bottom: 10px;
+    }
+
+    .trust-lead {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.55;
+      max-width: 680px;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 0 0 18px;
+    }
+
+    .trust-item {
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      background: rgba(255,255,255,.82);
+      border: 1px solid rgba(168,103,17,.13);
+      border-radius: 16px;
+      padding: 13px 14px;
+      box-shadow: 0 6px 16px rgba(75,43,12,.05);
+    }
+
+    .trust-icon {
+      width: 34px;
+      height: 34px;
+      flex: 0 0 34px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      background: #fff0b8;
+      font-size: 18px;
+    }
+
+    .trust-item strong {
+      display: block;
+      color: var(--marrom);
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    .trust-item span {
+      color: #685a50;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .trust-note {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: #6b5c50;
+      font-size: 13px;
+      line-height: 1.45;
+      margin-bottom: 16px;
+    }
+
+    .trust-note b {
+      color: var(--marrom);
+    }
+
+    .trust .cta {
+      max-width: 440px;
+      min-height: 55px;
+      font-size: 17px;
+    }
+
+    .final {
+      padding-top: 20px;
+    }
+
+    .final-card {
+      text-align: center;
+      background: linear-gradient(160deg, var(--marrom), #4b2411);
+      color: white;
+      border-radius: 34px;
+      padding: 44px 28px;
+      box-shadow: 0 20px 54px rgba(50,24,7,.24);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .final-card::before {
+      content: "";
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      position: absolute;
+      top: -130px;
+      right: -90px;
+      background: rgba(255,186,0,.25);
+    }
+
+    .final-card h2 {
+      color: white;
+      position: relative;
+    }
+
+    .final-card h2 span {
+      color: var(--amarelo2);
+    }
+
+    .final-card p {
+      position: relative;
+      margin: 0 0 24px;
+      color: #f0e2d6;
+      font-size: 18px;
+      line-height: 1.55;
+    }
+
+    .final-card .cta {
+      position: relative;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
+    .final-card .micro {
+      color: #eadbd0;
+    }
+
+    footer {
+      padding: 34px 0 28px;
+    }
+
+    .disclaimer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .disclaimer strong {
+      color: var(--marrom);
+    }
+
+    .sticky {
+      display: none;
+    }
+
+    @media (max-width: 820px) {
+      .wrap {
+        width: min(100% - 22px, 700px);
+      }
+
+      .logo-main {
+        width: min(300px, 72vw);
+      }
+
+      .visual img.avatar {
+        width: min(340px, 92%);
+      }
+
+      .visual picture {
+        width: min(340px, 92%);
+      }
+
+      .hero {
+        padding-top: 18px;
+      }
+
+      .hero-card {
+        grid-template-columns: 1fr;
+        padding: 24px 18px 20px;
+        border-radius: 27px;
+      }
+
+      .hero-copy {
+        text-align: center;
+      }
+
+      .eyebrow {
+        justify-content: center;
+      }
+
+      .quick-points {
+        justify-content: center;
+      }
+
+      .visual {
+        min-height: 390px;
+        margin-top: -8px;
+      }
+
+      .sun {
+        width: 310px;
+        height: 310px;
+        top: 20px;
+      }
+
+      .benefits,
+      .how {
+        grid-template-columns: 1fr;
+      }
+
+      .banner {
+        grid-template-columns: 1fr;
+        padding: 26px 20px;
+      }
+
+      .trust {
+        grid-template-columns: 1fr;
+        padding: 20px;
+      }
+
+      .trust-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .trust-copy {
+        padding-right: 0;
+      }
+
+      section {
+        padding: 44px 0;
+      }
+
+      .sticky {
+        display: block;
+        position: fixed;
+        z-index: 40;
+        left: 10px;
+        right: 10px;
+        bottom: max(10px, env(safe-area-inset-bottom));
+      }
+
+      .sticky .cta {
+        min-height: 56px;
+        border-radius: 16px;
+        box-shadow: 0 12px 32px rgba(12,74,38,.36);
+      }
+
+      footer {
+        padding-bottom: 96px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-card {
+        padding-inline: 15px;
+      }
+
+      .quick-points span {
+        font-size: 13px;
+      }
+
+      .visual {
+        min-height: 335px;
+      }
+
+      .banner {
+        padding: 26px 20px;
+      }
+
+      .final-card {
+        padding: 34px 18px;
+      }
+
+      .lead {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <main>
+      <section class="hero">
+        <div class="wrap">
+          <div class="topbar">
+            <div class="brand-mini">
+              <picture>
+                <source srcset="assets/ofertas.webp" type="image/webp" />
+                <img src="assets/ofertas.png" alt="Aqui tem Ofertas" width="38" height="38" loading="eager" />
+              </picture>
+              <span>Aqui tem Ofertas &bull; Mercado Livre, Shopee e Amazon</span>
+            </div>
+          </div>
+          <div class="hero-card">
+            <div class="hero-copy">
+              <picture>
+                <source srcset="assets/ofertas.webp" type="image/webp" />
+                <img class="logo-main" src="assets/ofertas.png" alt="Aqui tem Ofertas — economia de verdade para você" width="700" height="647" />
+              </picture>
+              <div class="eyebrow">&#128293; Achadinhos do Mercado Livre, Shopee e Amazon</div>
+              <h1>
+                VOC&Ecirc; AINDA EST&Aacute;
+                <span class="accent">PAGANDO PRE&Ccedil;O CHEIO?</span>
+              </h1>
+              <p class="lead">
+                No <strong>grupo das ofertas</strong>, selecionamos as melhores promo&ccedil;&otilde;es, cupons e achadinhos do
+                <strong>Mercado Livre, Shopee e Amazon</strong> para voc&ecirc; economizar de verdade. Tudo direto no seu WhatsApp!
+              </p>
+              <div class="quick-points">
+                <span>&#128184; Pre&ccedil;os baixos</span>
+                <span>&#127903; Cupons exclusivos</span>
+                <span>&#9889; Achados em tempo real</span>
+                <span>&#128241; Direto no seu WhatsApp</span>
+              </div>
+              <a class="cta js-whatsapp" data-wa href="#" target="_blank" rel="noopener noreferrer">
+                <span class="wa">&#9742;</span>
+                QUERO ENTRAR NO GRUPO DAS OFERTAS
+              </a>
+              <p class="micro">&Eacute; s&oacute; clicar e come&ccedil;ar a economizar! &#128640;</p>
+            </div>
+            <div class="visual">
+              <div class="sun"></div>
+              <picture>
+                <source srcset="assets/moca.webp" type="image/webp" />
+                <img class="avatar" src="assets/moca.png" alt="Moça apontando para a câmera com o celular mostrando o carrinho de ofertas" width="760" height="760" />
+              </picture>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="strip">
+        <div class="wrap strip-inner">
+          <span>&#127793; <b>Pre&ccedil;o bom &eacute; aqui!</b></span>
+          <span>&bull;</span>
+          <span>Achadinhos do Mercado Livre, Shopee e Amazon</span>
+        </div>
+      </div>
+
+      <section>
+        <div class="wrap">
+          <div class="section-head">
+            <div class="kicker">Sem complica&ccedil;&atilde;o</div>
+            <h2>N&oacute;s garimpamos. Voc&ecirc; economiza.</h2>
+            <p>
+              A proposta &eacute; simples: encontrar boas oportunidades e reuni-las em um s&oacute; lugar,
+              para voc&ecirc; n&atilde;o precisar passar o dia procurando pre&ccedil;os.
+            </p>
+          </div>
+          <div class="benefits">
+            <article class="benefit">
+              <div class="icon">&#128184;</div>
+              <h3>Pre&ccedil;o de oferta</h3>
+              <p>Achadinhos e promo&ccedil;&otilde;es do Mercado Livre, Shopee e Amazon que se destacam pelo pre&ccedil;o.</p>
+            </article>
+            <article class="benefit">
+              <div class="icon">&#127903;</div>
+              <h3>Cupons imperd&iacute;veis</h3>
+              <p>Quando surge um cupom vantajoso ou uma condi&ccedil;&atilde;o especial, compartilhamos no grupo.</p>
+            </article>
+            <article class="benefit">
+              <div class="icon">&#9889;</div>
+              <h3>Corra, pode acabar!</h3>
+              <p>As ofertas mudam r&aacute;pido. Receber tudo direto no WhatsApp ajuda voc&ecirc; a ver antes e decidir se vale a pena.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section style="padding-top: 8px;">
+        <div class="wrap">
+          <div class="banner">
+            <div>
+              <div class="eyebrow" style="background:rgba(255,255,255,.65);border-color:rgba(87,43,0,.15);">
+                &#128722; Mercado Livre, Shopee e Amazon
+              </div>
+              <h2>&ldquo;Est&aacute; barato? N&oacute;s compartilhamos!&rdquo;</h2>
+              <p>
+                O grupo &eacute; focado em <strong>achadinhos do Mercado Livre, Shopee e Amazon</strong>.
+                Surgiu uma promo&ccedil;&atilde;o interessante? Compartilhamos para voc&ecirc; conferir.
+              </p>
+            </div>
+            <div class="mini-cta">
+              <strong>Vamos economizar? &#128293;</strong>
+              <a class="cta js-whatsapp" data-wa href="#" target="_blank" rel="noopener noreferrer">
+                ENTRAR NO WHATSAPP
+              </a>
+              <p class="micro">Pre&ccedil;o bom n&atilde;o espera!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <div class="section-head">
+            <div class="kicker">&Eacute; f&aacute;cil</div>
+            <h2>Como funciona?</h2>
+          </div>
+          <div class="how">
+            <article class="step">
+              <h3>Clique no bot&atilde;o</h3>
+              <p>O link abre o convite do grupo no WhatsApp.</p>
+            </article>
+            <article class="step">
+              <h3>Entra no grupo</h3>
+              <p>Pronto. Os achadinhos chegam direto no seu WhatsApp.</p>
+            </article>
+            <article class="step">
+              <h3>Viu algo bom? Confira.</h3>
+              <p>Abra a oferta na plataforma e veja pre&ccedil;o, frete e condi&ccedil;&otilde;es antes de comprar.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section style="padding-top: 12px;">
+        <div class="wrap">
+          <div class="trust">
+            <div class="trust-visual">
+              <div class="trust-stamp">&#128737; <b>SEM COMPLICA&Ccedil;&Atilde;O</b></div>
+              <picture>
+                <source srcset="assets/mascote.webp" type="image/webp" />
+                <img class="trust-avatar" src="assets/mascote.png" alt="Mulher sorrindo com a etiqueta de desconto no ar" width="760" height="755" loading="lazy" />
+              </picture>
+            </div>
+            <div class="trust-copy">
+              <div class="trust-kicker">Pode entrar sem complica&ccedil;&atilde;o</div>
+              <h2>Achadinhos de qualidade, do jeitinho que voc&ecirc; gosta.</h2>
+              <p class="trust-lead">
+                Aqui &eacute; simples: reunimos oportunidades do <strong>Mercado Livre, Shopee e Amazon</strong>
+                e enviamos no grupo para voc&ecirc; conferir com calma e decidir se vale a pena.
+              </p>
+              <div class="trust-grid">
+                <div class="trust-item">
+                  <div class="trust-icon">&#128722;</div>
+                  <div>
+                    <strong>Mercado Livre, Shopee e Amazon</strong>
+                    <span>O grupo &eacute; focado em ofertas e achadinhos dessas tr&ecirc;s plataformas.</span>
+                  </div>
+                </div>
+                <div class="trust-item">
+                  <div class="trust-icon">&#128241;</div>
+                  <div>
+                    <strong>Direto no WhatsApp</strong>
+                    <span>Viu a mensagem, conferiu a oferta e pronto.</span>
+                  </div>
+                </div>
+                <div class="trust-item">
+                  <div class="trust-icon">&#128269;</div>
+                  <div>
+                    <strong>Voc&ecirc; confere antes</strong>
+                    <span>Pre&ccedil;o, frete e condi&ccedil;&otilde;es ficam na p&aacute;gina do produto.</span>
+                  </div>
+                </div>
+                <div class="trust-item">
+                  <div class="trust-icon">&#9889;</div>
+                  <div>
+                    <strong>As ofertas mudam r&aacute;pido</strong>
+                    <span>Promo&ccedil;&otilde;es e cupons podem acabar ou mudar a qualquer momento.</span>
+                  </div>
+                </div>
+              </div>
+              <div class="trust-note">
+                &#128737; <span><b>Sem enrola&ccedil;&atilde;o:</b> a compra &eacute; sempre feita diretamente na plataforma da loja.</span>
+              </div>
+              <a class="cta js-whatsapp" data-wa href="#" target="_blank" rel="noopener noreferrer">
+                <span class="wa">&#9742;</span>
+                ENTRAR NO GRUPO DAS OFERTAS
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="final">
+        <div class="wrap">
+          <div class="final-card">
+            <h2>BORA ECONOMIZAR, <span>MEU POVO?</span> &#128293;</h2>
+            <p>
+              Entra no <strong>grupo de ofertas</strong> e recebe nossos achadinhos do Mercado Livre,
+              Shopee e Amazon direto no WhatsApp.
+            </p>
+            <a class="cta js-whatsapp" data-wa href="#" target="_blank" rel="noopener noreferrer">
+              <span class="wa">&#9742;</span>
+              ENTRAR NO GRUPO AGORA
+            </a>
+            <p class="micro" style="color:#eadbd0;">&Eacute; s&oacute; clicar e come&ccedil;ar a economizar! &#128512;</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="disclaimer">
+          <strong>Grupo de ofertas</strong> &bull; 2026<br />
+          As condi&ccedil;&otilde;es, pre&ccedil;os, cupons, estoque e frete podem mudar a qualquer momento.
+          Confira sempre as informa&ccedil;&otilde;es na p&aacute;gina do produto antes de finalizar a compra.
+          Esta p&aacute;gina n&atilde;o &eacute; o site oficial do Mercado Livre, Shopee ou Amazon.
+        </div>
+      </div>
+    </footer>
+
+    <div class="sticky">
+      <a class="cta js-whatsapp" data-wa href="#" target="_blank" rel="noopener noreferrer">
+        <span class="wa">&#9742;</span>
+        ENTRAR NO GRUPO
+      </a>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================================
+    // Link dinamico: le o grupo ativo de links.json e injeta em
+    // todos os CTAs. Se o arquivo nao carregar (offline, CDN),
+    // cai no link fixo de emergency.
+    // ==========================================================
+    (function () {
+      var FALLBACK = 'https://chat.whatsapp.com/FaZ2hr4vI5DFSXtM0b8CR1';
+      var ctas = document.querySelectorAll('.js-whatsapp');
+
+      function apply(link, grupoId) {
+        ctas.forEach(function (a) {
+          a.href = link;
+          a.setAttribute('data-grupo', grupoId || '');
+        });
+      }
+
+      // Aplica o fallback imediatamente: o botao nunca fica sem link.
+      apply(FALLBACK, 'fallback');
+
+      fetch('links.json?t=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        })
+        .then(function (data) {
+          var grupos = (data && data.grupos) || [];
+          var ativo = grupos.find(function (g) {
+            return g && g.status === 'ativo' && g.link && g.link.indexOf('chat.whatsapp.com') !== -1;
+          });
+          if (!ativo) return; // mantem o fallback
+          apply(ativo.link, ativo.id);
+        })
+        .catch(function () {
+          // mantem o fallback silenciosamente
+        });
+
+      // Rastreamento do clique no WhatsApp.
+      ctas.forEach(function (link) {
+        link.addEventListener('click', function () {
+          try {
+            if (typeof fbq === 'function') {
+              fbq('track', 'Lead', {
+                content_name: 'Clique Grupo WhatsApp - Aqui Tem Ofertas'
+              });
+            }
+          } catch (e) {}
+
+          try {
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+              event: 'whatsapp_click',
+              destination: 'grupo_aqui_tem_ofertas'
+            });
+          } catch (e) {}
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
