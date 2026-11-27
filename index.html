@@ -132,6 +132,7 @@
     .brand-mini {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 10px;
       padding: 8px 14px 8px 9px;
       background: rgba(255,255,255,.82);
@@ -141,6 +142,7 @@
       backdrop-filter: blur(10px);
       font-weight: 800;
       font-size: 14px;
+      text-align: center;
     }
 
     .brand-mini img {
@@ -154,6 +156,21 @@
       display: block;
       width: auto;
       height: 40px;
+    }
+
+    .brand-mini span {
+      line-height: 1.35;
+    }
+
+    .brand-line1 {
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .brand-line2 {
+      font-weight: 600;
+      font-size: 12px;
+      color: var(--muted);
     }
 
     .hero-card {
@@ -801,12 +818,18 @@
         width: min(100% - 22px, 700px);
       }
 
-      .logo-main {
-        width: min(300px, 72vw);
+      .brand-mini {
+        font-size: 12px;
+        padding: 6px 10px 6px 7px;
+        gap: 7px;
       }
 
-      .visual img.avatar {
-        width: min(340px, 92%);
+      .brand-mini img {
+        height: 30px;
+      }
+
+      .brand-line2 {
+        font-size: 11px;
       }
 
       .visual picture {
@@ -931,7 +954,8 @@
                 <source srcset="assets/ofertas.webp" type="image/webp" />
                 <img src="assets/ofertas.png" alt="Aqui tem Ofertas" width="38" height="38" loading="eager" />
               </picture>
-              <span>Aqui tem Ofertas &bull; Mercado Livre, Shopee e Amazon</span>
+              <span class="brand-line1">Aqui tem Ofertas &bull; Mercado Livre</span><br>
+              <span class="brand-line2">Shopee e Amazon</span>
             </div>
           </div>
           <div class="hero-card">
