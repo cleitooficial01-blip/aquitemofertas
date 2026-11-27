@@ -1,0 +1,36 @@
+name: Manutencao dos grupos
+
+on:
+  schedule:
+    # Todo dia as 03:00 UTC (00:00 em Sao Paulo)
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verificar saude dos grupos
+        run: python .github/scripts/check_groups.py --apply
+
+      - name: Commit automatico se houve troca
+        run: |
+          if git diff --quiet -- links.json; then
+            echo "Nenhuma troca necessaria."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add links.json
+          git commit -m "chore: promove proximo grupo do WhatsApp"
+          git push
+          echo "Grupo promovido."
