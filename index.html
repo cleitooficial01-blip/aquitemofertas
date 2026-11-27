@@ -145,21 +145,19 @@
       text-align: center;
     }
 
-    .brand-mini img {
+    .brand-mini img.brand-icon {
       width: auto;
       height: 40px;
       object-fit: contain;
       border-radius: 8px;
+      flex-shrink: 0;
     }
 
-    .brand-mini picture {
-      display: block;
-      width: auto;
-      height: 40px;
-    }
-
-    .brand-mini span {
-      line-height: 1.35;
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
     }
 
     .brand-line1 {
@@ -824,7 +822,7 @@
         gap: 7px;
       }
 
-      .brand-mini img {
+      .brand-mini img.brand-icon {
         height: 30px;
       }
 
@@ -950,12 +948,11 @@
         <div class="wrap">
           <div class="topbar">
             <div class="brand-mini">
-              <picture>
-                <source srcset="assets/ofertas.webp" type="image/webp" />
-                <img src="assets/ofertas.png" alt="Aqui tem Ofertas" width="38" height="38" loading="eager" />
-              </picture>
-              <span class="brand-line1">Aqui tem Ofertas &bull; Mercado Livre</span><br>
-              <span class="brand-line2">Shopee e Amazon</span>
+              <img class="brand-icon" src="assets/ofertas.png" alt="Aqui tem Ofertas" width="38" height="38" loading="eager" />
+              <div class="brand-text">
+                <span class="brand-line1">Aqui tem Ofertas &bull; Mercado Livre</span>
+                <span class="brand-line2">Shopee e Amazon</span>
+              </div>
             </div>
           </div>
           <div class="hero-card">
