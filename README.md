@@ -1,14 +1,15 @@
-# Aqui Tem Ofertas — landing page com rodizio automatico de grupos
+# Aqui Tem Ofertas — landing page "Divas dos Achadinhos" com rodizio automatico de grupos
 
-Landing page do grupo "Aqui Tem Ofertas" (achadinhos do Mercado Livre, Shopee e
-Amazon), com duas melhorias sobre a pagina original: **link de grupo dinamico** e
-**promocao automatica** do proximo grupo quando o atual lotar.
+Landing page do grupo de ofertas no WhatsApp, com **link de grupo dinamico** e
+**promocao automatica** do proximo grupo quando o atual lotar. O visual e a
+identidade "Divas dos Achadinhos" (3 telas raster empilhadas, otimizadas para
+celular).
 
 ## O que foi resolvido
 
 | Problema do site original | Aqui |
 |---|---|
-| HTML unico de 8,56 MB (imagens em `data:` URI base64) | `index.html` de ~32 KB + assets em arquivo (WebP, ~120 KB cada) |
+| HTML unico de 8,56 MB (imagens em `data:` URI base64) | `index.html` de ~13 KB + assets em arquivo (WebP, ~250-320 KB cada) |
 | Link do grupo fixo no HTML — trocar = editar 8,5 MB e commitar | `links.json` de 847 B — trocar = editar 1 arquivo pequeno |
 | Sem `og:` tags: preview no Instagram saia so texto | `og:` + `twitter:card` completos, com `og.png` 1200x630 |
 | Nenhuma deteccao de grupo lotado | Sonda HTTP diaria via GitHub Actions |
@@ -72,17 +73,37 @@ estatico sem backend, igual ao original.
 index.html                     pagina (HTML + CSS + JS inline, sem build)
 links.json                     grupos do WhatsApp + pixel id
 assets/
-  ofertas.png / ofertas.webp   arte "Aqui tem Ofertas" (hero, lado esquerdo)
-  moca.png / moca.webp         foto da moça (hero, lado direito)
-  mascote.png / mascote.webp   arte da seção de confiança
+  divas-1.png / divas-1.webp   parte 1: hero + cards de produto + CTA VIP
+  divas-2.png / divas-2.webp   parte 2: porque fazer parte + categorias
+  divas-3.png / divas-3.webp   parte 3: duvidas frequentes + dicas + rodape
+  botao-vip.png / .webp        recorte do CTA verde (sobreposto via CSS)
   og.png / og.webp             preview social 1200x630
+  favicon.png                  coroa do topo da arte
 .github/
   scripts/check_groups.py      sonda de saude + reordenacao
   workflows/maintenance.yml    cron diario + commit automatico
-make_assets.py                 gera as artes do hero a partir dos JPGs de origem
+make_assets.py                 extrai as artes do HTML de referencia
 optimize_images.py             regerar assets otimizados
 test_rotate.py                 testes do rodizio
 ```
+
+## Arte e layout
+
+O visual e uma landing raster de 3 telas empilhadas (`divas-1`, `divas-2`,
+`divas-3`), cada uma 941x1672, empilhadas verticalmente e limitadas a 520px de
+largura. O CTA verde "QUERO ENTRAR NO GRUPO VIP" e um link real sobreposto por
+CSS (`.btn`) sobre a parte 1, com posicao em fracao da imagem
+(`left 1.49%`, `top 73.98%`, `width 96.39%`, `height 12.26%`).
+
+Para regerar as artes a partir do HTML de referencia:
+
+```bash
+python -I make_assets.py
+```
+
+O script extrai as 4 imagens em base64 do HTML, recorta o botao verde da
+propria parte 1 (nos mesmos numeros do CSS, para a sobreposicao ficar sem
+costura) e monta `og.png` e `favicon.png`.
 
 ## Uso
 

@@ -1,215 +1,115 @@
-"""Gera os assets do hero a partir das duas artes fornecidas.
+"""Gera os assets do site "Divas dos Achadinhos" a partir do HTML de referencia.
 
-Entrada (pasta "Nova pasta (6)"):
-  4920240021369982608.jpg  -> "Aqui tem Ofertas"  (lado esquerdo)
-  4920240021369982607.jpg  -> foto da moça         (lado direito)
+Entrada (pasta "Nova pasta (25)"):
+  divas-dos-achadinhos-identico (3).html
+
+O HTML de referencia traz 4 imagens embutidas em base64:
+  0 -> parte 1 (hero + 3 cards de produto + botao VIP verde)   941x1672
+  1 -> recorte do botao verde "QUERO ENTRAR NO GRUPO VIP"       907x205
+  2 -> parte 2 (porque fazer parte, categorias, depoimento)     941x1671
+  3 -> parte 3 (duvidas frequentes, dicas, rodape)              941x1672
 
 Saida em assets/:
-  ofertas.png / ofertas.webp    logo sem fundo branco, cantos alpha
-  moca.png    / moca.webp       tile da moça, cantos arredondados
-  og.png      / og.webp         preview social 1200x630
+  divas-1.png / .webp    divas-2.png / .webp    divas-3.png / .webp
+  botao-vip.png / .webp  recorte do CTA verde, pronto para sobrepor
+  og.png / og.webp       preview social 1200x630 (crop do topo da parte 1)
+  favicon.png            coroa do topo da arte
+
+O recorte do botao e regerado a partir da propria parte 1 (crop exato do
+retangulo que o CSS posiciona), para que a sobreposicao do link fique
+pixel-identica a arte original, sem costura visivel.
 
 Uso: python -I make_assets.py
 """
 
+import base64
+import io
 import os
+import re
 import sys
-from collections import deque
 
-from PIL import Image, ImageDraw
+from PIL import Image
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-SRC = r"C:\Users\User\Desktop\Nova pasta (6)"
+SRC = r"C:\Users\User\Desktop\Nova pasta (25)"
 DEST = os.path.join(ROOT, "assets")
 
-LOGO_SRC = os.path.join(SRC, "4920240021369982608.jpg")
-MOCA_SRC = os.path.join(SRC, "4920240021369982607.jpg")
+SOURCE_HTML = os.path.join(SRC, "divas-dos-achadinhos-identico (3).html")
 
-MASCOTE_SRC = r"C:\Users\User\Desktop\Nova pasta (7)\4922491821183667549.jpg"
-MASCOTE_W, MASCOTE_H = 760, 755
+# Retangulo do CTA verde dentro da parte 1, em fracao da imagem.
+# Precisa casar com o CSS do index.html (.btn).
+BTN_RECT = (0.0149, 0.7398, 0.9639, 0.1226)  # left, top, width, height
 
-
-def near_white(px, thresh=26):
-    r, g, b = px[0], px[1], px[2]
-    return min(r, g, b) > 238 and (max(r, g, b) - min(r, g, b)) < thresh
+NAMES = ["divas-1", "botao-vip", "divas-2", "divas-3"]
 
 
-def remove_border_white(im, thresh=26):
-    """Flood fill a partir das bordas: apaga so o branco alcancavel pelo
-    exterior. Detalhes brancos fechados (ex.: corpo do megafone) ficam."""
-    im = im.convert("RGB")
-    w, h = im.size
-    px = im.load()
-
-    mask = bytearray(w * h)
-    queue = deque()
-
-    def push(x, y):
-        i = y * w + x
-        if not mask[i] and near_white(px[x, y], thresh):
-            mask[i] = 1
-            queue.append((x, y))
-
-    for x in range(w):
-        push(x, 0)
-        push(x, h - 1)
-    for y in range(h):
-        push(0, y)
-        push(w - 1, y)
-
-    while queue:
-        x, y = queue.popleft()
-        if x > 0:
-            push(x - 1, y)
-        if x < w - 1:
-            push(x + 1, y)
-        if y > 0:
-            push(x, y - 1)
-        if y < h - 1:
-            push(x, y + 1)
-
-    out = im.convert("RGBA")
-    data = bytearray(out.tobytes())
-    for i, filled in enumerate(mask):
-        if filled:
-            data[i * 4 + 3] = 0
-    return Image.frombytes("RGBA", (w, h), bytes(data))
-
-
-def rounded_corners(im, radius):
-    im = im.convert("RGBA")
-    w, h = im.size
-    mask = Image.new("L", (w, h), 0)
-    ImageDraw.Draw(mask).rounded_rectangle([0, 0, w - 1, h - 1], radius=radius, fill=255)
-    im.putalpha(mask)
-    return im
-
-
-def trim(im, pad=4):
-    bbox = im.getbbox()
-    if not bbox:
-        return im
-    l, t, r, b = bbox
-    l = max(0, l - pad)
-    t = max(0, t - pad)
-    r = min(im.width, r + pad)
-    b = min(im.height, b + pad)
-    return im.crop((l, t, r, b))
-
-
-def resize_width(im, max_w):
-    if im.width <= max_w:
-        return im
-    ratio = max_w / float(im.width)
-    return im.resize((max_w, int(round(im.height * ratio))), Image.LANCZOS)
-
-
-def save(im, name, max_w):
-    im = resize_width(im, max_w)
+def save(img, name, webp_quality=88):
     png = os.path.join(DEST, name + ".png")
-    im.save(png, "PNG", optimize=True)
-    im.save(os.path.join(DEST, name + ".webp"), "WEBP", quality=88, method=6)
-    print("%-10s %dx%d  png=%d B" % (name, im.width, im.height, os.path.getsize(png)))
-    return im
+    webp = os.path.join(DEST, name + ".webp")
+    img.save(png, "PNG", optimize=True)
+    img.save(webp, "WEBP", quality=webp_quality, method=6)
+    print("%-10s %dx%d  png=%d B  webp=%d B" % (
+        name, img.width, img.height,
+        os.path.getsize(png), os.path.getsize(webp)))
 
 
-def circle_mask(im, cx, cy, r, feather=1.0):
-    """Mascara alpha circular: fora do circulo fica transparente."""
-    w, h = im.size
-    mask = Image.new("L", (w, h), 0)
-    px = mask.load()
-    inner = r - feather
-    outer = r + feather
-    for y in range(h):
-        dy = y - cy
-        for x in range(w):
-            dx = x - cx
-            d = (dx * dx + dy * dy) ** 0.5
-            if d <= inner:
-                px[x, y] = 255
-            elif d >= outer:
-                px[x, y] = 0
-            else:
-                px[x, y] = int(255 * (outer - d) / (outer - inner))
-    return mask
-
-
-def build_mascote():
-    """A arte da pasta 'Nova pasta (7)' e um circulo sobre fundo amarelo.
-
-    Recorta o circulo (alpha fora) e reescala para as mesmas dimensoes do
-    mascote anterior, para o HTML nao precisar mudar.
-    """
-    src = Image.open(MASCOTE_SRC).convert("RGB")
-    w, h = src.size
-
-    # localiza o circulo escuro pelo anel de contorno
-    px = src.load()
-    xs, ys = [], []
-    for y in range(h):
-        for x in range(w):
-            r, g, b = px[x, y]
-            if r < 130 and g < 130 and b < 130 and abs(r - g) < 50 and abs(g - b) < 50:
-                xs.append(x)
-                ys.append(y)
-    x0, x1 = min(xs), max(xs)
-    y0, y1 = min(ys), max(ys)
-    cx, cy = (x0 + x1) / 2.0, (y0 + y1) / 2.0
-    r = min(x1 - x0, y1 - y0) / 2.0
-    print("circulo detectado: cx=%.1f cy=%.1f r=%.1f" % (cx, cy, r))
-
-    out = src.convert("RGBA")
-    out.putalpha(circle_mask(src, cx, cy, r))
-
-    # recorte pela bounding box do circulo, mantendo proporcao
-    box = (int(cx - r), int(cy - r), int(cx + r), int(cy + r))
-    out = out.crop(box)
-
-    out = out.resize((MASCOTE_W, MASCOTE_H), Image.LANCZOS)
-    out.save(os.path.join(DEST, "mascote.png"), "PNG", optimize=True)
-    out.save(os.path.join(DEST, "mascote.webp"), "WEBP", quality=88, method=6)
-    print("%-10s %dx%d  png=%d B" % ("mascote", out.width, out.height,
-                                     os.path.getsize(os.path.join(DEST, "mascote.png"))))
-    return out
-
-
-def build_og(logo, moca):
+def build_og(parte1):
     W, H = 1200, 630
-    bg = Image.new("RGB", (W, H), (255, 244, 214))
-    d = ImageDraw.Draw(bg)
-    for i in range(0, W + H, 40):
-        d.line([(i, 0), (i - H, H)], fill=(255, 233, 174), width=18)
-
-    logo = logo.copy()
-    logo.thumbnail((560, 560), Image.LANCZOS)
-    bg.paste(logo, (60, (H - logo.height) // 2), logo)
-
-    moca = moca.copy()
-    moca.thumbnail((520, 520), Image.LANCZOS)
-    bg.paste(moca, (W - moca.width - 40, (H - moca.height) // 2), moca)
-
-    bg.save(os.path.join(DEST, "og.png"), "PNG", optimize=True)
-    bg.save(os.path.join(DEST, "og.webp"), "WEBP", quality=88, method=6)
+    # Recorte do topo da parte 1: cabe a faixa "DIVAS DOS ACHADINHOS" + hero.
+    altura = round(parte1.width * H / W)
+    og = parte1.crop((0, 0, parte1.width, altura)).resize((W, H), Image.LANCZOS)
+    og.save(os.path.join(DEST, "og.png"), "PNG", optimize=True)
+    og.save(os.path.join(DEST, "og.webp"), "WEBP", quality=88, method=6)
     print("og         %dx%d" % (W, H))
 
 
+def build_favicon(parte1):
+    coroa = parte1.crop((10, 0, 190, 110)).resize((180, 110), Image.LANCZOS)
+    coroa.save(os.path.join(DEST, "favicon.png"), "PNG", optimize=True)
+    print("favicon    %dx%d" % (coroa.width, coroa.height))
+
+
 def main():
+    if not os.path.isfile(SOURCE_HTML):
+        print("ERRO: HTML de referencia nao encontrado:")
+        print("       %s" % SOURCE_HTML)
+        return 1
+
     os.makedirs(DEST, exist_ok=True)
 
-    logo = remove_border_white(Image.open(LOGO_SRC))
-    logo = trim(logo)
-    logo = save(logo, "ofertas", 700)
+    with open(SOURCE_HTML, "r", encoding="utf-8") as fh:
+        html = fh.read()
 
-    moca = Image.open(MOCA_SRC).convert("RGB")
-    moca = rounded_corners(moca, 56)
-    moca = save(moca, "moca", 760)
+    blobs = re.findall(r"data:image/([a-z]+);base64,([A-Za-z0-9+/=]+)", html)
+    if len(blobs) != 4:
+        print("ERRO: esperado 4 imagens embutidas, encontrei %d" % len(blobs))
+        return 1
 
-    build_mascote()
+    partes = {}
+    for nome, (_ext, b64) in zip(NAMES, blobs):
+        img = Image.open(io.BytesIO(base64.b64decode(b64))).convert("RGB")
+        partes[nome] = img
 
-    build_og(logo, moca)
+    # Partes 1, 2 e 3 vao diretas para o site.
+    for nome in ("divas-1", "divas-2", "divas-3"):
+        save(partes[nome], nome)
+
+    # O CTA verde e recortado da propria parte 1, no retangulo que o CSS
+    # posiciona, para a sobreposicao ficar sem costura.
+    p1 = partes["divas-1"]
+    l, t, w, h = BTN_RECT
+    x = round(l * p1.width)
+    y = round(t * p1.height)
+    cw = round(w * p1.width)
+    ch = round(h * p1.height)
+    save(p1.crop((x, y, x + cw, y + ch)), "botao-vip", webp_quality=90)
+
+    build_og(p1)
+    build_favicon(p1)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
