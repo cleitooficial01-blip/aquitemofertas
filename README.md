@@ -93,7 +93,11 @@ O visual e uma landing raster de 3 telas empilhadas (`divas-1`, `divas-2`,
 `divas-3`), cada uma 941x1672, empilhadas verticalmente e limitadas a 520px de
 largura. O CTA verde "QUERO ENTRAR NO GRUPO VIP" e um link real sobreposto por
 CSS (`.btn`) sobre a parte 1, com posicao em fracao da imagem
-(`left 1.49%`, `top 73.98%`, `width 96.39%`, `height 12.26%`).
+(`left 1.49%`, `top 73.98%`, `width 98.51%`, `height 13.34%`).
+
+O botao e um PNG com canal alpha (927x223) — o "dedo" clicavel transborda a
+pilula verde, entao precisa de transparencia. Por isso o `.btn` nao usa
+`border-radius`/`overflow:hidden` no wrapper: o recorte ja vem no formato.
 
 Para regerar as artes a partir do HTML de referencia:
 
@@ -101,9 +105,8 @@ Para regerar as artes a partir do HTML de referencia:
 python -I make_assets.py
 ```
 
-O script extrai as 4 imagens em base64 do HTML, recorta o botao verde da
-propria parte 1 (nos mesmos numeros do CSS, para a sobreposicao ficar sem
-costura) e monta `og.png` e `favicon.png`.
+O script extrai as 4 imagens em base64 do HTML (mantendo o alpha do botao) e
+monta `og.png` e `favicon.png`.
 
 ## Uso
 
